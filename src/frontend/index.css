@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* Palette: crisp blue-slate spreadsheet */
+    --background: 0.975 0.006 240;
+    --foreground: 0.18 0.022 255;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.022 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.022 255;
+    --primary: 0.42 0.12 248;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.93 0.015 240;
+    --secondary-foreground: 0.18 0.022 255;
+    --muted: 0.94 0.01 240;
+    --muted-foreground: 0.5 0.015 240;
+    --accent: 0.88 0.045 240;
+    --accent-foreground: 0.18 0.022 255;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.02 240;
+    --input: 0.92 0.015 240;
+    --ring: 0.42 0.12 248;
+
+    /* Table-specific tokens */
+    --table-header-bg: 0.88 0.055 235;
+    --table-header-fg: 0.22 0.055 248;
+    --table-row-alt: 0.97 0.008 240;
+    --table-focus-bg: 0.97 0.08 100;
+    --table-total-bg: 0.92 0.018 240;
+    --btn-clear-bg: 0.93 0.06 25;
+    --btn-clear-hover: 0.87 0.1 25;
+    --btn-save-bg: 0.9 0.07 145;
+    --btn-save-hover: 0.82 0.12 145;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 14px;
+  }
+}
+
+/* Table input styles */
+.hapta-cell-input {
+  width: 100%;
+  border: none;
+  padding: 8px 10px;
+  text-align: center;
+  box-sizing: border-box;
+  font-weight: 600;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: oklch(var(--foreground));
+  transition: background-color 0.15s ease;
+}
+
+.hapta-cell-input:focus {
+  background-color: oklch(var(--table-focus-bg));
+  outline: 2px solid oklch(var(--primary));
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+.hapta-cell-input[readonly] {
+  cursor: default;
+  color: oklch(var(--table-header-fg));
+  font-weight: 700;
+}
+
+.hapta-cell-input::placeholder {
+  color: oklch(var(--muted-foreground));
+  font-weight: 400;
+}
